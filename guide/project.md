@@ -1,42 +1,63 @@
 # Project
-An object that define at `gowok.Project` struct.
-All Gowok internals are saved here.
 
-To read initiated Project, you can use:
-```go
-project := gowok.Get()
-```
+`gowok.Project` is the object that holds Gowok internals, including registered setup functions and the project runtime.
 
-Then you can access everything inside Project.
-Here the list.
-
-## `Config` and `ConfigMap`
-Contains configuration, you can read details here:
-[guide.configuration.reading](/guide/configuration.html#reading)
+Configuration is available through the package-level `gowok.Config` pointer. Use `gowok.Config.Map()` to read the raw configuration as `map[string]any`. These values are not fields on `gowok.Project`.
+See [Reading configuration](/guide/configuration.html#reading) for details.
 
 ## `Configures()`
-> TLDR; This function allow you to do custom initiation.
 
-If you want to initiate something before project run, you can do it here.
-Many task can do here, example:
+Use `Configures()` to initialize resources before the project runs. Common tasks include:
+
 * HTTP routing
 * GRPC service registration
-* spawn event listener
+* event listener setup
 
-This function receive some parameters.
-Parameter type is function that following format `gowok.ConfigureFunc`.
+The function accepts zero or more `gowok.ConfigureFunc` values. Each `ConfigureFunc` has the signature `func(context.Context)`:
 
-Example usage:
 ```go
-func Routing(project *gowok.Project) {...}
-func GRPC(project *gowok.Project) {...}
-func EventListeners(project *gowok.Project) {...}
+func Configures(configures ...ConfigureFunc) *Project
+```
 
-...
-gowok.Get().
-    Configures(Routing, GRPC, EventListeners)
+Gowok calls each setup function during configuration, passing the runtime context. It stores the functions on the project and returns `*gowok.Project`, so you can chain `Run()`:
+
+```go
+package main
+
+import (
+	"context"
+
+	"github.com/gowok/gowok"
+)
+
+func ConfigureDB(_ context.Context) {
+	// Initialize database resources.
+}
+
+func ConfigureRoute(_ context.Context) {
+	// Register HTTP routes with gowok.Web.
+}
+
+func main() {
+	gowok.
+		Configures(ConfigureDB, ConfigureRoute).
+		Run()
+}
 ```
 
 ## `Run()`
-Runs the project.
 
+`Run()` starts the configured project:
+
+Call the package-level function when you do not need to keep the project:
+
+```go
+gowok.Run()
+```
+
+Call the method on the `*gowok.Project` returned by `Configures()` when registering setup functions:
+
+```go
+project := gowok.Configures(ConfigureDB, ConfigureRoute)
+project.Run()
+```

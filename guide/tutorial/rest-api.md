@@ -24,9 +24,12 @@ Put following lines in `main.go` file:
 package main
 
 import (
+	"context"
 	"net/http"
 
 	"github.com/gowok/gowok"
+	"github.com/gowok/gowok/web/request"
+	"github.com/gowok/gowok/web/response"
 	_ "github.com/mattn/go-sqlite3"
 )
 
@@ -36,7 +39,7 @@ type User struct {
 	Password string
 }
 
-func ConfigureDB() {
+func ConfigureDB(_ context.Context) {
 	db := gowok.SQL.Conn().OrPanic()
 
 	_, err := db.Exec(`CREATE TABLE IF NOT EXISTS users (
@@ -49,7 +52,7 @@ func ConfigureDB() {
 	}
 }
 
-func ConfigureRoute() {
+func ConfigureRoute(_ context.Context) {
 	r := gowok.Web
 	db := gowok.SQL.Conn().OrPanic()
 
