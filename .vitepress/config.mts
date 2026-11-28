@@ -31,11 +31,12 @@ export default defineConfig({
             { text: 'Configuration', link: 'configuration' },
             // { text: 'Project', link: 'project' },
             { text: 'Runner', link: 'runner' },
+            { text: 'Hooks', link: 'hooks' },
             { text: 'Some (Nil Safety)', link: 'some' },
             { text: 'Singleton', link: 'singleton' },
             { text: 'SQL', link: 'sql' },
-            { text: 'Web', link: 'web' },
-            { text: 'GRPC', link: 'grpc' }
+            { text: 'Net', link: 'net' },
+            { text: 'Web', link: 'web' }
           ]
         },
         {
