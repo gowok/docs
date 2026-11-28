@@ -5,7 +5,7 @@ This page will cover how to routing with all possible use cases.
 ## Preparations
 1. You need to create a function that follow `gowok.ConfigureFunc`.
 ```go
-func ConfigureRoute() {
+func ConfigureRoute(_ context.Context) {
     // TODO: routes goes here
 }
 ```
@@ -92,7 +92,12 @@ Your career brighter right now 😎
 ```go
 package main
 
-import "github.com/gowok/gowok"
+import (
+    "context"
+    "net/http"
+
+    "github.com/gowok/gowok"
+)
 
 func main() {
     gowok.
@@ -100,7 +105,7 @@ func main() {
         Run()
 }
 
-func ConfigureRoute() {
+func ConfigureRoute(_ context.Context) {
     gowok.Web.HandleFunc("GET", "/", func(w http.ResponseWriter, r *http.Request) {})
 
     products := gowok.Web.Group("/products")

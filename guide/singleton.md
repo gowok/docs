@@ -19,6 +19,7 @@ In other words, you can call it lazy-loaded.
 ```go
 import "github.com/gowok/gowok/singleton"
 
+// New returns a getter/setter with type func(...T) *T.
 var YourVar = singleton.New(func() YourType {
     return YourData
 })
@@ -32,25 +33,24 @@ var client = singleton.New(func() http.Client {
 ```
 
 ## Getter/Setter
-Retrieving value that holded by singleton is easy.
-Just call the variable.
-
-> Btw, you aren't call the variable, but you call function inside the variable.
+Retrieving value that held by singleton is easy.
+Just call the function returned by `singleton.New`.
 
 ```go
-YourVar(...YourType)
+func YourVar(...YourType) *YourType
 ```
 
-This way will give you the value.
+Calling `YourVar()` returns `*YourType`.
 
-Also, you can pass new value as parameter.
+You can also pass a new value as parameter.
 If you do this, singleton will replace old value with the new one.
+The setter call returns `*YourType` too.
 
 > Keep in mind, this is getter and setter in single gate.
 
 Example:
 ```go
-res, err := client().Get("api.example.com")
+res, err := client().Get("https://api.example.com")
 if err != nil {
     panic(err)
 }

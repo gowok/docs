@@ -14,7 +14,6 @@ The file is loaded automatically when the project runs, and values are exposed v
 - `sql` (map: name -> SQL) - Named SQL connections. See [SQL](#sql).
 - `smtp` (map: name -> Smtp) - Named SMTP connections. See [Smtp](#smtp).
 - `others` (map: string -> any) - Arbitrary custom values.
-- `env_file` (string) - Path to a `.env` file to load before parsing the config.
 - `is_testing` (bool) - Testing flag.
 - `forever` (bool, internal) - Runtime flag; not normally configured.
 
@@ -37,14 +36,10 @@ The file is loaded automatically when the project runs, and values are exposed v
 - `cors` (optional object or null)
   - `enabled` (bool, default: `false`) - Enable CORS middleware.
   - `allow_origins` (string) - Comma-separated allowed origins.
-  - `allow_credentials` (bool) - Allow credentials.
   - `allow_methods` (string) - Comma-separated allowed methods.
   - `allow_headers` (string) - Comma-separated allowed headers.
-  - `max_age` (int) - Preflight cache max age.
-  - `expose_headers` (string) - Comma-separated exposed headers.
 - `pprof` (optional object or null)
   - `enabled` (bool, default: `false`) - Enable pprof endpoints.
-  - `prefix` (string) - pprof route prefix.
 - `rate_limit` (optional object or null)
   - `enabled` (bool, default: `false`) - Enable rate limiting.
   - `requests` (int) - Allowed requests per window.
@@ -93,10 +88,6 @@ The file is loaded automatically when the project runs, and values are exposed v
   - `methods` (list of string) - HTTP methods to apply.
   - `required` (bool) - Require the idempotency key.
   - `store` and `error_handler` are code hooks.
-- `views`
-  - `enabled` (bool, default: `false`) - Enable server-side views.
-  - `dir` (string, default: `./views`) - Views directory.
-  - `layout` (string) - Layout template.
 - `static`
   - `enabled` (bool, default: `false`) - Enable static file serving.
   - `prefix` (string, default: `/public`) - URL prefix.
@@ -107,7 +98,6 @@ The file is loaded automatically when the project runs, and values are exposed v
 - `enabled` (bool, default: `false`) - Enable this connection.
 - `driver` (string) - Driver key: `postgres`, `mysql`, `mariadb`, `sqlite3`.
 - `dsn` (string) - Connection string.
-- `with` (map: string -> string) - Additional driver options.
 - `max_open_conns` (int) - Maximum open connections.
 - `max_idle_conns` (int) - Maximum idle connections.
 - `conn_max_lifetime` (string duration) - Maximum connection lifetime.
@@ -134,7 +124,7 @@ Fields typed as `some.Some[T]` (`log`, `cors`, `pprof`, `rate_limit`, `request_i
 - Default candidate files are resolved by `ConfigFiles(...)`. When none is provided, discovery returns no file.
 - Register candidate files with `gowok.ConfigFiles("config.yaml", "config.local.yaml")`.
 - The config file can be selected with the `--config` flag.
-- Load a `.env` file via `env_file` in the config or the `--env-file` flag.
+- Load a `.env` file with the `--env-file` flag.
 - Supported file types: `yaml`, `yml`, `json`, `toml`.
 - File contents are processed with `os.ExpandEnv` before parsing.
 
@@ -181,6 +171,5 @@ smtp:
     port: "587"
 others:
   feature_flag: true
-env_file: .env
 is_testing: false
 ```

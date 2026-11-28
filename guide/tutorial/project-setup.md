@@ -1,7 +1,7 @@
 # Project Setup
 
 ## Prerequisites
-* [Go](https://go.dev) version 1.22 or higher
+* [Go](https://go.dev) version 1.27 or higher
 * Terminal for accessing Go via its command line interface (CLI).
 * Text Editor with Go syntax support. 
     * [VSCode](https://code.visualstudio.com/) is recommended, along with the [official Go extension](https://marketplace.visualstudio.com/items?itemName=golang.Go).

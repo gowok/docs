@@ -22,6 +22,8 @@ func Get() (YourType, bool)
 
 Example:
 ```go
+import "github.com/gowok/fp/some"
+
 product, ok := some.Some[Product]{}.Get()
 if !ok {
     fmt.Println("product is not found")
@@ -89,13 +91,16 @@ product := some.Some[Product]{}.OrPanic()
 
 ### IfPresent
 Receive a callback function that will be called when the value is present.
+An optional `elseCallback` runs when the value is absent.
 
 ```go
-func IfPresent(func(value YourType))
+func IfPresent(callback func(value YourType), elseCallback ...func())
 ```
 
 Example:
 ```go
+import "github.com/gowok/fp/some"
+
 some.Some[Product]{}.IfPresent(func(product Product) {
     ...
 })

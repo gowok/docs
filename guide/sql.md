@@ -44,9 +44,9 @@ gowok.SQL.Conn("transactions")
 
 * If you get connection without define the name or
 you get unknown connection, Gowok will give you connection named `default`.
-* If it doesn't exist, Gowok will give you `some.Some[sql.DB]{}` (empty nil safety).
+* If it doesn't exist, Gowok will give you `some.Empty[*sql.DB]()` (empty nil safety).
 
-Since getting SQL connection gives you `some.Some`, you need to unwrap value by [ nil safety way ](/guide/some.html#some).
+Since getting SQL connection gives you `some.Some[*sql.DB]`, you need to unwrap value by [ nil safety way ](/guide/some.html#some).
 
 Example:
 ```go
