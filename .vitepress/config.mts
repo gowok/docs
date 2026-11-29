@@ -40,6 +40,47 @@ export default defineConfig({
           ]
         },
         {
+          text: 'Plugins',
+          base: '/guide/plugins/',
+          collapsed: false,
+          items: [
+            {
+              text: 'Cache',
+              base: '/guide/plugins/cache/',
+              collapsed: true,
+              items: [
+                { text: 'Redis', link: 'redis' },
+                { text: 'Memcached', link: 'memcached' },
+              ],
+            },
+            {
+              text: 'Queue',
+              base: '/guide/plugins/queue/',
+              collapsed: true,
+              items: [
+                { text: 'AMQP', link: 'amqp' },
+              ],
+            },
+            {
+              text: 'Storage',
+              base: '/guide/plugins/storage/',
+              collapsed: true,
+              items: [
+                { text: 'S3', link: 's3' },
+              ],
+            },
+            { text: 'Mongo', link: 'mongo' },
+            { text: 'GORM', link: 'gorm' },
+            { text: 'gRPC', link: 'grpc' },
+            { text: 'Policy', link: 'policy' },
+            { text: 'OpenTelemetry', link: 'opentelemetry' },
+            { text: 'Validator', link: 'validator' },
+            { text: 'Translator', link: 'translator' },
+            { text: 'OpenAPI', link: 'openapi' },
+            { text: 'Fiber', link: 'fiber' }
+          ]
+        },
+        {
           text: 'Tutorial',
           base: '/guide/tutorial/',
           collapsed: false,
