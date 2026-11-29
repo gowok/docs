@@ -87,6 +87,7 @@ export default defineConfig({
           items: [
             { text: 'Project Setup', link: 'project-setup' },
             { text: 'REST API', link: 'rest-api' },
+            { text: 'Redis Cache', link: 'cache-example' },
           ]
         },
         { text: 'Config & API Reference', link: 'https://pkg.go.dev/github.com/gowok/gowok' },
